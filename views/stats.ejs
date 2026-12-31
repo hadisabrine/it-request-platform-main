@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Statistiques</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <%- include('partials/nav') %>
+  <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>📊 Statistiques <%= isStaff ? 'globales' : '— mes demandes' %></h2>
+      <a href="/requests" class="btn btn-outline-secondary">Retour aux demandes</a>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="card text-center shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 fw-bold"><%= total %></div>
+            <div class="text-muted">Total des demandes</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 fw-bold text-warning"><%= byStatus.OPEN %></div>
+            <div class="text-muted">Ouvertes</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 fw-bold text-info"><%= byStatus.IN_PROGRESS %></div>
+            <div class="text-muted">En cours</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center shadow-sm">
+          <div class="card-body">
+            <div class="fs-2 fw-bold text-success"><%= resolutionRate %>%</div>
+            <div class="text-muted">Taux de résolution</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Par statut</h5>
+            <canvas id="statusChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Par priorité</h5>
+            <canvas id="priorityChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-8 mx-auto">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Par catégorie</h5>
+            <canvas id="categoryChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <%- include('partials/footer') %>
+
+  <script>
+    const byStatus = <%- JSON.stringify(byStatus) %>;
+    const byPriority = <%- JSON.stringify(byPriority) %>;
+    const byCategory = <%- JSON.stringify(byCategory) %>;
+
+    new Chart(document.getElementById('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Ouvert', 'En cours', 'Résolu', 'Fermé'],
+        datasets: [{
+          data: [byStatus.OPEN, byStatus.IN_PROGRESS, byStatus.RESOLVED, byStatus.CLOSED],
+          backgroundColor: ['#ffc107', '#0dcaf0', '#198754', '#6c757d']
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('priorityChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Basse', 'Moyenne', 'Haute', 'Urgente'],
+        datasets: [{
+          label: 'Demandes',
+          data: [byPriority.LOW, byPriority.MEDIUM, byPriority.HIGH, byPriority.URGENT],
+          backgroundColor: ['#20c997', '#0d6efd', '#fd7e14', '#dc3545']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    const categoryLabels = Object.keys(byCategory);
+    const categoryData = Object.values(byCategory);
+    new Chart(document.getElementById('categoryChart'), {
+      type: 'bar',
+      data: {
+        labels: categoryLabels,
+        datasets: [{
+          label: 'Demandes',
+          data: categoryData,
+          backgroundColor: '#6610f2'
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  </script>
+</body>
+</html>
