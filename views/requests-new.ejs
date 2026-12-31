@@ -1,92 +1,140 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8">
-  <title>Nouvelle demande</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/style.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nouvelle demande | Plateforme IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/requests.css" rel="stylesheet">
+  <link href="/request-form.css" rel="stylesheet">
+  <script src="/request-form.js" defer></script>
+</head>
+<body class="requests-page request-form-page">
+  <div class="requests-dashboard request-form-dashboard">
+    <header class="requests-topbar">
+      <a class="topbar-brand" href="/" aria-label="Plateforme IT, accueil">
+        <img src="/img/ocp-logo.png" alt="OCP">
+        <span class="brand-divider"></span>
+        <span>Plateforme IT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Navigation principale">
+        <a class="topbar-link is-current" href="/requests">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
+          Demandes
+        </a>
+        <a class="topbar-link" href="/stats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8M17 6h2v2"/></svg>
+          Statistiques
+        </a>
+        <details class="account-menu">
+          <summary aria-label="Menu du compte">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg>
+          </summary>
+          <div class="account-dropdown"><a href="/logout">Se déconnecter</a></div>
+        </details>
+      </nav>
+    </header>
 
-<body>
-    <%- include('partials/nav') %>
-  <div class="container mt-5" style="max-width: 500px;">
-    <h2>Nouvelle demande IT</h2>
-    <% if (error) { %>
-      <div class="alert alert-danger"><%= error %></div>
-    <% } %>
-    <form method="POST" action="/requests">
-      <div class="mb-3">
-        <label class="form-label">Titre</label>
-        <input type="text" name="title" class="form-control" required>
+    <aside class="requests-hero form-hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">PLATEFORME IT · OCP</p>
+        <h1>Nouvelle <span>demande</span></h1>
+        <div class="hero-rule"></div>
+        <p class="hero-description">Décrivez votre besoin. L’équipe IT vous accompagne jusqu’à sa résolution.</p>
+        <div class="hero-benefits">
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM8 12l3 3 5-6"/></svg>
+            <span>Demande<br>suivie</span>
+          </div>
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Prise en charge<br>rapide</span>
+          </div>
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 2-2 3-5 3"/></svg>
+            <span>Support<br>dédié</span>
+          </div>
+        </div>
       </div>
-      <div class="mb-3">
-        <label class="form-label">Description</label>
-        <textarea name="description" class="form-control" rows="4" required></textarea>
-      </div>
-      <div class="mb-3">
-        <button type="button" id="ai-suggest-btn" class="btn btn-sm btn-outline-success">
-          Suggérer avec l'IA
-        </button>
-        <span id="ai-suggest-status" class="ms-2 small text-muted"></span>
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Catégorie</label>
-        <select name="category" id="category-select" class="form-select" required>
-          <option value="Materiel">Matériel</option>
-          <option value="Logiciel">Logiciel</option>
-          <option value="Reseau">Réseau</option>
-          <option value="Compte">Compte / Accès</option>
-          <option value="Autre">Autre</option>
-        </select>
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Priorité</label>
-        <select name="priority" id="priority-select" class="form-select" required>
-          <option value="LOW">Basse</option>
-          <option value="MEDIUM" selected>Moyenne</option>
-          <option value="HIGH">Haute</option>
-          <option value="URGENT">Urgente</option>
-        </select>
-      </div>
-      <button type="submit" class="btn btn-primary">Envoyer la demande</button>
-      <a href="/requests" class="btn btn-outline-secondary">Annuler</a>
-    </form>
+    </aside>
 
-    <script>
-      document.getElementById('ai-suggest-btn').addEventListener('click', async () => {
-        const title = document.querySelector('[name="title"]').value.trim();
-        const description = document.querySelector('[name="description"]').value.trim();
-        const statusEl = document.getElementById('ai-suggest-status');
+    <main class="requests-content form-content">
+      <section class="requests-card request-form-card" aria-labelledby="form-heading">
+        <div class="form-card-heading">
+          <div>
+            <p class="section-eyebrow">VOTRE BESOIN IT</p>
+            <h2 id="form-heading">Créer une demande</h2>
+            <p>Renseignez les informations ci-dessous pour envoyer votre demande à l’équipe IT.</p>
+          </div>
+          <span class="form-step"><span>01</span> / 01</span>
+        </div>
 
-        if (!title || !description) {
-          statusEl.textContent = 'Remplis le titre et la description d\'abord.';
-          return;
-        }
+        <% if (error) { %>
+          <div class="form-alert" role="alert"><span aria-hidden="true">!</span><%= error %></div>
+        <% } %>
 
-        statusEl.textContent = 'Analyse en cours...';
+        <form method="POST" action="/requests" class="request-form">
+          <div class="form-field form-field-wide">
+            <label for="request-title">Titre de la demande <span>*</span></label>
+            <input type="text" id="request-title" name="title" maxlength="120" placeholder="Ex. : Accès à une application métier" required>
+          </div>
 
-        try {
-          const res = await fetch('/requests/suggest', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, description }),
-          });
-          const data = await res.json();
+          <div class="form-field form-field-wide">
+            <label for="request-description">Description <span>*</span></label>
+            <textarea id="request-description" name="description" rows="4" maxlength="2000" placeholder="Décrivez le problème ou l’accès dont vous avez besoin…" required></textarea>
+            <div class="description-tools">
+              <button type="button" id="ai-suggest-btn" class="ai-suggest-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+                Suggérer avec l’IA
+              </button>
+              <span id="ai-suggest-status" class="ai-suggest-status" aria-live="polite"></span>
+            </div>
+          </div>
 
-          if (!res.ok) {
-            statusEl.textContent = data.error || 'Erreur lors de la suggestion.';
-            return;
-          }
+          <div class="form-field">
+            <label for="category-select">Catégorie <span>*</span></label>
+            <select name="category" id="category-select" required>
+              <option value="Materiel">Matériel</option>
+              <option value="Logiciel">Logiciel</option>
+              <option value="Reseau">Réseau</option>
+              <option value="Compte">Compte / Accès</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="priority-select">Priorité <span>*</span></label>
+            <select name="priority" id="priority-select" required>
+              <option value="LOW">Basse</option>
+              <option value="MEDIUM" selected>Moyenne</option>
+              <option value="HIGH">Haute</option>
+              <option value="URGENT">Urgente</option>
+            </select>
+          </div>
 
-          document.getElementById('category-select').value = data.category;
-          document.getElementById('priority-select').value = data.priority;
-          statusEl.textContent = 'Suggestion appliquée — tu peux la modifier si besoin.';
-        } catch (err) {
-          statusEl.textContent = 'Erreur réseau, réessaie.';
-        }
-      });
-    </script>
+          <div class="form-note form-field-wide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            La priorité peut être ajustée par l’équipe IT selon l’impact de la demande.
+          </div>
+
+          <div class="form-actions form-field-wide">
+            <a href="/requests" class="cancel-request-button">Annuler</a>
+            <button type="submit" class="submit-request-button">
+              Envoyer la demande
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="requests-footer">
+      <span class="footer-brand">OCP</span>
+      <span class="footer-divider"></span>
+      <span class="footer-tagline">Ensemble pour une performance durable</span>
+      <span class="footer-credit">Plateforme IT — OCP © 2026. Réalisé par Hadi Sabrine</span>
+    </footer>
   </div>
-  <%- include('partials/footer') %>
 </body>
 </html>
