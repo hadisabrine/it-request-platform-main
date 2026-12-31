@@ -1,27 +1,61 @@
-# IT Request Platform
+# Plateforme IT
 
-Application web de gestion des demandes informatiques, construite avec Express, EJS et Prisma.
+Application web pour gérer les demandes informatiques : les utilisateurs signalent un besoin ou un problème, et l'équipe technique en assure le suivi.
 
-## Prérequis
+**Application en ligne :** https://it-request-platform-main.vercel.app/
 
-- Node.js 22.12+ ou 24+
-- Une base PostgreSQL
+## Fonctionnalités
 
-## Installation locale
+- Inscription et connexion
+- Création d'une demande avec titre, description, catégorie et priorité
+- Liste des demandes avec filtres par statut, priorité et catégorie
+- Changement de statut par les techniciens et les administrateurs
+- Page de statistiques
+- Suggestion de catégorie et de priorité par IA (facultative)
+
+## Rôles
+
+| Rôle | Accès |
+|---|---|
+| USER | Crée et consulte ses propres demandes |
+| TECHNICIAN | Consulte toutes les demandes et change leur statut |
+| ADMIN | Mêmes droits que le technicien |
+
+Chaque nouveau compte a le rôle `USER`. Le rôle se modifie directement dans la base de données.
+
+## Technologies
+
+Node.js, Express, EJS, Prisma et PostgreSQL.
+
+## Installation en local
+
+Il faut Node.js (22.12 ou plus, ou 24 et plus) et une base PostgreSQL.
 
 1. Installer les dépendances : `npm install`
-2. Copier `.env.example` vers `.env` et renseigner `DATABASE_URL` et `SESSION_SECRET`.
-3. Démarrer l’application : `npm start` (applique les migrations Prisma avant de lancer Express).
-4. Ouvrir `http://localhost:3000`.
-
-La suggestion de catégorie par IA est optionnelle. Pour l’activer, renseignez `ANTHROPIC_API_KEY`; sans clé, l’application démarre normalement et la suggestion signale qu’elle n’est pas configurée.
+2. Copier `.env.example` vers `.env`, puis renseigner `DATABASE_URL` et `SESSION_SECRET`
+3. Lancer l'application : `npm start`
+4. Exécuter une seule fois le script `prisma/session-table.sql` sur la base
+5. Ouvrir http://localhost:3000
 
 ## Déploiement
 
-Configurez sur l’hébergeur les variables `DATABASE_URL`, `SESSION_SECRET` et `NODE_ENV=production`. `ANTHROPIC_API_KEY` est facultative. Utilisez `npm start` comme commande de démarrage; elle exécute `prisma migrate deploy` avant le serveur. Configurez `/health` comme URL de vérification de santé.
+L'application est hébergée sur Vercel, avec une base PostgreSQL sur Neon.
 
-Les données de développement ne sont pas incluses dans le dépôt. Le déploiement démarre sur une base de données vide.
+Commande de build :
 
-## Secrets
+```
+npx prisma generate && npx prisma migrate deploy
+```
 
-Ne versionnez jamais `.env`, les mots de passe, les clés ou les jetons. Gardez les secrets dans les variables d’environnement de l’hébergeur.
+Variables d'environnement :
+
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | Adresse de la base PostgreSQL |
+| `SESSION_SECRET` | Long texte secret et aléatoire |
+| `NODE_ENV` | `production` |
+| `ANTHROPIC_API_KEY` | Facultative, pour la suggestion par IA |
+
+Après le premier déploiement, exécuter `prisma/session-table.sql` dans l'éditeur SQL de Neon.
+
+Ne publiez jamais le fichier `.env` ni vos mots de passe.
