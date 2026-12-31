@@ -1,9 +1,12 @@
 <nav class="navbar navbar-dark mb-4">
   <div class="container">
     <a class="navbar-brand" href="/">🖥️ Plateforme IT</a>
-    <div>
-      <a href="/requests" class="btn btn-outline-light btn-sm me-2">Demandes</a>
-      <a href="/stats" class="btn btn-outline-light btn-sm">📊 Statistiques</a>
-    </div>
+    <% if (isAuthenticated) { %>
+      <div>
+        <a href="/requests" class="btn btn-outline-light btn-sm me-2">Demandes</a>
+        <a href="/stats" class="btn btn-outline-light btn-sm me-2">📊 Statistiques</a>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Déconnexion</a>
+      </div>
+    <% } %>
   </div>
 </nav>
