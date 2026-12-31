@@ -2,139 +2,127 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Statistiques</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/style.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistiques | Plateforme IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/requests.css" rel="stylesheet">
+  <link href="/stats.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="/stats.js" defer></script>
 </head>
-<body>
-  <%- include('partials/nav') %>
-  <div class="container mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h2>📊 Statistiques <%= isStaff ? 'globales' : '— mes demandes' %></h2>
-      <a href="/requests" class="btn btn-outline-secondary">Retour aux demandes</a>
-    </div>
+<body class="requests-page stats-page">
+  <div class="requests-dashboard stats-dashboard">
+    <header class="requests-topbar">
+      <a class="topbar-brand" href="/" aria-label="Plateforme IT, accueil">
+        <img src="/img/ocp-logo.png" alt="OCP">
+        <span class="brand-divider"></span>
+        <span>Plateforme IT</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Navigation principale">
+        <a class="topbar-link" href="/requests">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
+          Demandes
+        </a>
+        <a class="topbar-link is-current" href="/stats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8M17 6h2v2"/></svg>
+          Statistiques
+        </a>
+        <details class="account-menu">
+          <summary aria-label="Menu du compte">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg>
+          </summary>
+          <div class="account-dropdown"><a href="/logout">Se déconnecter</a></div>
+        </details>
+      </nav>
+    </header>
 
-    <div class="row g-3 mb-5">
-      <div class="col-6 col-md-3">
-        <div class="card text-center shadow-sm">
-          <div class="card-body">
-            <div class="fs-2 fw-bold"><%= total %></div>
-            <div class="text-muted">Total des demandes</div>
+    <aside class="requests-hero stats-hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">PLATEFORME IT · OCP</p>
+        <h1>Vue <span>d’ensemble</span></h1>
+        <div class="hero-rule"></div>
+        <p class="hero-description">Gardez un regard clair sur l’activité et l’avancement des demandes IT.</p>
+        <div class="hero-benefits">
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7"/></svg>
+            <span>Indicateurs<br>en temps réel</span>
+          </div>
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9M7 17l5-5"/></svg>
+            <span>Vue claire<br>des priorités</span>
+          </div>
+          <div class="benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM8 12l3 3 5-6"/></svg>
+            <span>Suivi de la<br>résolution</span>
           </div>
         </div>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="card text-center shadow-sm">
-          <div class="card-body">
-            <div class="fs-2 fw-bold text-warning"><%= byStatus.OPEN %></div>
-            <div class="text-muted">Ouvertes</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="card text-center shadow-sm">
-          <div class="card-body">
-            <div class="fs-2 fw-bold text-info"><%= byStatus.IN_PROGRESS %></div>
-            <div class="text-muted">En cours</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="card text-center shadow-sm">
-          <div class="card-body">
-            <div class="fs-2 fw-bold text-success"><%= resolutionRate %>%</div>
-            <div class="text-muted">Taux de résolution</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </aside>
 
-    <div class="row g-4 mb-5">
-      <div class="col-md-6">
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Par statut</h5>
-            <canvas id="statusChart" height="220"></canvas>
+    <main class="requests-content stats-content">
+      <section class="requests-card stats-card" aria-labelledby="stats-heading">
+        <div class="stats-heading-row">
+          <div>
+            <p class="section-eyebrow">TABLEAU DE BORD</p>
+            <h2 id="stats-heading">Statistiques <span><%= isStaff ? 'globales' : 'de mes demandes' %></span></h2>
+            <p class="stats-intro">Un aperçu de l’activité et du traitement des demandes.</p>
           </div>
+          <a class="new-request-button stats-action" href="/requests">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>
+            Voir les demandes
+          </a>
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Par priorité</h5>
-            <canvas id="priorityChart" height="220"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="row g-4 mb-5">
-      <div class="col-md-8 mx-auto">
-        <div class="card shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title">Par catégorie</h5>
-            <canvas id="categoryChart" height="200"></canvas>
-          </div>
+        <div class="metric-grid">
+          <article class="metric-card metric-total">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg></span>
+            <div><p>Total des demandes</p><strong><%= total %></strong><span class="metric-note">dans votre espace</span></div>
+          </article>
+          <article class="metric-card metric-open">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><p>En attente</p><strong><%= byStatus.OPEN %></strong><span class="metric-note">à prendre en charge</span></div>
+          </article>
+          <article class="metric-card metric-progress">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5M4 4v5h5M12 8v4l3 2"/></svg></span>
+            <div><p>En cours</p><strong><%= byStatus.IN_PROGRESS %></strong><span class="metric-note">en traitement</span></div>
+          </article>
+          <article class="metric-card metric-resolved">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+            <div><p>Taux de résolution</p><strong><%= resolutionRate %><small>%</small></strong><span class="metric-note">résolues ou fermées</span></div>
+          </article>
         </div>
-      </div>
-    </div>
+
+        <div class="stats-chart-grid">
+          <article class="chart-card">
+            <div class="chart-heading"><div><h3>Demandes par statut</h3><p>Répartition de l’avancement</p></div><span class="chart-mark">01</span></div>
+            <div class="chart-area chart-doughnut"><canvas id="statusChart" aria-label="Graphique des demandes par statut"></canvas></div>
+          </article>
+          <article class="chart-card">
+            <div class="chart-heading"><div><h3>Demandes par priorité</h3><p>Niveau d’urgence des demandes</p></div><span class="chart-mark">02</span></div>
+            <div class="chart-area"><canvas id="priorityChart" aria-label="Graphique des demandes par priorité"></canvas></div>
+          </article>
+          <article class="chart-card chart-category-card">
+            <div class="chart-heading"><div><h3>Demandes par catégorie</h3><p>Les sujets les plus fréquents</p></div><span class="chart-mark">03</span></div>
+            <% if (Object.keys(byCategory).length === 0) { %>
+              <div class="chart-empty">Les catégories apparaîtront ici dès qu’une demande sera créée.</div>
+            <% } else { %>
+              <div class="chart-area chart-category"><canvas id="categoryChart" aria-label="Graphique des demandes par catégorie"></canvas></div>
+            <% } %>
+          </article>
+        </div>
+
+        <div id="stats-data" class="visually-hidden" data-status="<%= JSON.stringify(byStatus) %>" data-priority="<%= JSON.stringify(byPriority) %>" data-category="<%= JSON.stringify(byCategory) %>"></div>
+      </section>
+    </main>
+
+    <footer class="requests-footer">
+      <span class="footer-brand">OCP</span>
+      <span class="footer-divider"></span>
+      <span class="footer-tagline">Ensemble pour une performance durable</span>
+      <span class="footer-credit">Plateforme IT — OCP © 2026. Réalisé par Hadi Sabrine</span>
+    </footer>
   </div>
-  <%- include('partials/footer') %>
-
-  <script>
-    const byStatus = <%- JSON.stringify(byStatus) %>;
-    const byPriority = <%- JSON.stringify(byPriority) %>;
-    const byCategory = <%- JSON.stringify(byCategory) %>;
-
-    new Chart(document.getElementById('statusChart'), {
-      type: 'doughnut',
-      data: {
-        labels: ['Ouvert', 'En cours', 'Résolu', 'Fermé'],
-        datasets: [{
-          data: [byStatus.OPEN, byStatus.IN_PROGRESS, byStatus.RESOLVED, byStatus.CLOSED],
-          backgroundColor: ['#ffc107', '#0dcaf0', '#198754', '#6c757d']
-        }]
-      },
-      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
-    });
-
-    new Chart(document.getElementById('priorityChart'), {
-      type: 'bar',
-      data: {
-        labels: ['Basse', 'Moyenne', 'Haute', 'Urgente'],
-        datasets: [{
-          label: 'Demandes',
-          data: [byPriority.LOW, byPriority.MEDIUM, byPriority.HIGH, byPriority.URGENT],
-          backgroundColor: ['#20c997', '#0d6efd', '#fd7e14', '#dc3545']
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-      }
-    });
-
-    const categoryLabels = Object.keys(byCategory);
-    const categoryData = Object.values(byCategory);
-    new Chart(document.getElementById('categoryChart'), {
-      type: 'bar',
-      data: {
-        labels: categoryLabels,
-        datasets: [{
-          label: 'Demandes',
-          data: categoryData,
-          backgroundColor: '#6610f2'
-        }]
-      },
-      options: {
-        indexAxis: 'y',
-        responsive: true,
-        plugins: { legend: { display: false } },
-        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
-      }
-    });
-  </script>
 </body>
 </html>

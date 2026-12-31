@@ -1,0 +1,60 @@
+.stats-dashboard { grid-template-rows: 86px auto 60px; overflow: visible; }
+.stats-hero { min-height: 760px; }
+.stats-content { min-height: 760px; align-items: stretch; padding-top: 30px; padding-bottom: 30px; }
+.stats-card { align-self: stretch; padding: clamp(22px, 1.8vw, 34px); }
+.stats-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.stats-heading-row h2 { margin: 0; color: #153e34; font-family: Hind, Inter, sans-serif; font-size: clamp(27px, 2.1vw, 37px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.stats-heading-row h2 span { color: #5c7770; font-weight: 500; }
+.stats-intro { margin: 7px 0 0; color: #6d7f76; font-size: 12px; }
+.stats-action { min-height: 43px; padding: 0 16px; font-size: 12px; }
+.stats-action svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 17px; }
+.metric-card { min-width: 0; min-height: 112px; display: flex; align-items: flex-start; gap: 12px; padding: 17px 14px; border: 1px solid #e8efea; border-radius: 15px; background: linear-gradient(145deg, #fff, #fbfdfb); box-shadow: 0 5px 15px rgba(27, 70, 48, .035); }
+.metric-icon { width: 38px; height: 38px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 11px; background: #e8f6eb; color: #07824c; }
+.metric-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.metric-open .metric-icon { background: #fff4df; color: #af7200; }
+.metric-progress .metric-icon { background: #e7f3fc; color: #0875b7; }
+.metric-resolved .metric-icon { background: #eaf7e8; color: #248044; }
+.metric-card p { margin: 0 0 4px; color: #596c63; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.metric-card strong { display: block; color: #143c31; font-size: 25px; line-height: 1.1; }
+.metric-card strong small { margin-left: 2px; font-size: 16px; }
+.metric-note { display: block; margin-top: 4px; color: #92a097; font-size: 9px; white-space: nowrap; }
+.stats-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+.chart-card { min-width: 0; padding: 15px 17px 13px; border: 1px solid #e7eeea; border-radius: 15px; background: #fff; }
+.chart-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.chart-heading h3 { margin: 0; color: #193f34; font-family: Hind, Inter, sans-serif; font-size: 16px; font-weight: 600; }
+.chart-heading p { margin: 2px 0 0; color: #84938b; font-size: 10px; }
+.chart-mark { color: #b5c9bb; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.chart-area { position: relative; height: 165px; }
+.chart-area.chart-doughnut { height: 165px; }
+.chart-category-card { grid-column: 1 / -1; }
+.chart-area.chart-category { height: 190px; }
+.chart-empty { display: grid; min-height: 92px; place-items: center; padding: 16px; border: 1px dashed #d8e6db; border-radius: 10px; color: #829188; font-size: 12px; text-align: center; }
+.stats-page .requests-footer { align-self: end; }
+@media (max-width: 1120px) {
+  .stats-dashboard { grid-template-rows: 76px auto 56px; }
+  .stats-hero, .stats-content { min-height: 720px; }
+  .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .metric-card { min-height: 100px; }
+  .chart-area, .chart-area.chart-doughnut { height: 150px; }
+}
+@media (max-width: 780px) {
+  .stats-dashboard { grid-template-rows: 72px auto auto; }
+  .stats-hero { display: none; }
+  .stats-content { min-height: 0; grid-column: 1; grid-row: 2; padding: 18px 12px 24px; }
+  .stats-card { padding: 18px 14px; }
+  .stats-heading-row { align-items: flex-start; flex-direction: column; }
+  .stats-action { width: 100%; }
+  .stats-chart-grid { grid-template-columns: 1fr; }
+  .chart-category-card { grid-column: 1; }
+  .chart-area, .chart-area.chart-doughnut { height: 195px; }
+  .chart-area.chart-category { height: 220px; }
+  .stats-page .requests-footer { grid-column: 1; grid-row: 3; }
+}
+@media (max-width: 420px) {
+  .metric-grid { gap: 8px; }
+  .metric-card { min-height: 95px; flex-direction: column; gap: 8px; padding: 12px; }
+  .metric-icon { width: 32px; height: 32px; }
+  .metric-card p { white-space: normal; }
+  .metric-note { white-space: normal; }
+}
