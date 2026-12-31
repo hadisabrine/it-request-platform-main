@@ -47,10 +47,11 @@ router.post('/requests', requireAuth, async (req, res) => {
   }
 });
 
-// Lister toutes les demandes (avec filtres optionnels)
+// Lister les demandes accessibles au compte (avec filtres optionnels)
 router.get('/requests', requireAuth, async (req, res) => {
   const { status, priority, category } = req.query;
-  const where = {};
+  const isStaff = ['TECHNICIAN', 'ADMIN'].includes(req.session.role);
+  const where = isStaff ? {} : { userId: req.session.userId };
   if (status) where.status = status;
   if (priority) where.priority = priority;
   if (category) where.category = category;
@@ -64,16 +65,21 @@ router.get('/requests', requireAuth, async (req, res) => {
     res.render('requests-list', {
       requests,
       role: req.session.role,
+      isStaff,
+      isMine: !isStaff,
       filters: { status, priority, category }
     });
   } catch (err) {
     console.error(err);
-    res.render('requests-list', { requests: [], role: req.session.role, filters: {} });
+    res.render('requests-list', {
+      requests: [], role: req.session.role, isStaff, isMine: !isStaff, filters: { status, priority, category }
+    });
   }
 });
 
-// Voir uniquement mes propres demandes
+// Voir uniquement ses propres demandes
 router.get('/requests/mine', requireAuth, async (req, res) => {
+  const isStaff = ['TECHNICIAN', 'ADMIN'].includes(req.session.role);
   try {
     const requests = await prisma.request.findMany({
       where: { userId: req.session.userId },
@@ -83,15 +89,17 @@ router.get('/requests/mine', requireAuth, async (req, res) => {
     res.render('requests-list', {
       requests,
       role: req.session.role,
-      filters: {},
-      mine: true
+      isStaff,
+      isMine: true,
+      filters: {}
     });
   } catch (err) {
     console.error(err);
-    res.render('requests-list', { requests: [], role: req.session.role, filters: {} });
+    res.render('requests-list', {
+      requests: [], role: req.session.role, isStaff, isMine: true, filters: {}
+    });
   }
 });
-
 // Changer le statut d'une demande (technicien ou admin uniquement)
 router.post('/requests/:id/status', requireAuth, requireRole('TECHNICIAN', 'ADMIN'), async (req, res) => {
   const { id } = req.params;
