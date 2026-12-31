@@ -4,25 +4,24 @@ Application web de gestion des demandes informatiques, construite avec Express, 
 
 ## Prérequis
 
-- Node.js et npm
+- Node.js 22.12+ ou 24+
 - Une base PostgreSQL
 
-## Installation
+## Installation locale
 
 1. Installer les dépendances : `npm install`
-2. Créer un fichier `.env` à la racine avec les variables suivantes :
-
-   ```env
-   DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
-   SESSION_SECRET="replace-with-a-long-random-secret"
-   PORT=3000
-   ```
-
-3. Démarrer le serveur : `npm start`
+2. Copier `.env.example` vers `.env` et renseigner `DATABASE_URL` et `SESSION_SECRET`.
+3. Démarrer l’application : `npm start` (applique les migrations Prisma avant de lancer Express).
 4. Ouvrir `http://localhost:3000`.
 
-`DATABASE_URL` est aussi utilisée par Prisma. Configurez la base et appliquez le schéma Prisma selon votre environnement avant le premier démarrage.
+La suggestion de catégorie par IA est optionnelle. Pour l’activer, renseignez `ANTHROPIC_API_KEY`; sans clé, l’application démarre normalement et la suggestion signale qu’elle n’est pas configurée.
 
-## Configuration sensible
+## Déploiement
 
-Ne versionnez jamais `.env`, les mots de passe, les clés ou les jetons. Utilisez les variables d’environnement du service d’hébergement en production.
+Configurez sur l’hébergeur les variables `DATABASE_URL`, `SESSION_SECRET` et `NODE_ENV=production`. `ANTHROPIC_API_KEY` est facultative. Utilisez `npm start` comme commande de démarrage; elle exécute `prisma migrate deploy` avant le serveur. Configurez `/health` comme URL de vérification de santé.
+
+Les données de développement ne sont pas incluses dans le dépôt. Le déploiement démarre sur une base de données vide.
+
+## Secrets
+
+Ne versionnez jamais `.env`, les mots de passe, les clés ou les jetons. Gardez les secrets dans les variables d’environnement de l’hébergeur.
